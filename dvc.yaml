@@ -33,11 +33,13 @@ stages:
     deps:
       - src/__init__.py
       - src/train.py
+      - src/tracking.py
       - src/utils.py
       - data/features/train.csv
     params:
       - data.target
       - train
+      - mlflow
     outs:
       - models/model.joblib
 
@@ -46,12 +48,14 @@ stages:
     deps:
       - src/__init__.py
       - src/evaluate.py
+      - src/tracking.py
       - src/utils.py
       - models/model.joblib
       - data/features/test.csv
     params:
       - data.target
       - evaluate
+      - mlflow
     metrics:
       - reports/metrics.json:
           cache: false

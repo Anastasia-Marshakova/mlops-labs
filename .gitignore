@@ -9,3 +9,6 @@ data/external/
 /data/processed/
 /data/features/
 /models/*.joblib
+
+/reports/run_id.txt
+/reports/model_uri.txt

@@ -7,6 +7,7 @@ import joblib
 import pandas as pd
 from sklearn.metrics import accuracy_score, f1_score
 
+from src import tracking
 from src.utils import load_params
 
 
@@ -38,6 +39,7 @@ def main():
     )
 
     print(json.dumps(metrics, indent=2))
+    tracking.log_metrics(metrics)
 
     if accuracy < float(params["evaluate"]["min_accuracy"]):
         raise ValueError("Accuracy ниже заданного порога")

@@ -87,10 +87,14 @@ stages:
       hash: md5
       md5: d41d8cd98f00b204e9800998ecf8427e
       size: 0
+    - path: src/tracking.py
+      hash: md5
+      md5: 1662f9fae68865c0a4d4926fcd4c765f
+      size: 1919
     - path: src/train.py
       hash: md5
-      md5: c504732301812706d29efb5f72bf393a
-      size: 1262
+      md5: 57e69cb94e8ef187e342b96876dde282
+      size: 1587
     - path: src/utils.py
       hash: md5
       md5: 636181967923e34b619c4e5407b489c7
@@ -98,6 +102,10 @@ stages:
     params:
       params.yaml:
         data.target: Cover_Type
+        mlflow:
+          experiment: covertype-lr2
+          model_name: covertype-classifier
+          primary_metric: f1_macro
         train:
           model: random_forest
           n_estimators: 200
@@ -127,8 +135,12 @@ stages:
       size: 0
     - path: src/evaluate.py
       hash: md5
-      md5: 86e9536ce1c5ce7bb5a582078e395fa6
-      size: 1221
+      md5: ce19c323ed08e6151b272343862e8691
+      size: 1280
+    - path: src/tracking.py
+      hash: md5
+      md5: 1662f9fae68865c0a4d4926fcd4c765f
+      size: 1919
     - path: src/utils.py
       hash: md5
       md5: 636181967923e34b619c4e5407b489c7
@@ -138,6 +150,10 @@ stages:
         data.target: Cover_Type
         evaluate:
           min_accuracy: 0.7
+        mlflow:
+          experiment: covertype-lr2
+          model_name: covertype-classifier
+          primary_metric: f1_macro
     outs:
     - path: reports/metrics.json
       hash: md5
