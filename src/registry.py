@@ -22,7 +22,8 @@ def promote(client, name, key):
     new_score = metric(client, challenger, key)
     champion = (
         client.get_model_version(name, aliases["champion"])
-        if "champion" in aliases else None
+        if "champion" in aliases
+        else None
     )
     if champion is None or new_score > metric(client, champion, key):
         client.set_registered_model_alias(name, "champion", challenger.version)
