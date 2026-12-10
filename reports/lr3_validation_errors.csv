@@ -1,0 +1,4 @@
+schema_context,column,check,check_number,failure_case,index
+Column,Elevation,not_nullable,,,2
+Column,Aspect,less_than_or_equal_to(360),2,400.0,0
+Column,Cover_Type,"isin(range(1, 8))",1,99.0,1

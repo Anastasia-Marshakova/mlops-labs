@@ -4,6 +4,7 @@ stages:
     deps:
       - src/__init__.py
       - src/prepare.py
+      - src/schema.py
       - src/utils.py
       - data/raw/covertype.csv
     params:
