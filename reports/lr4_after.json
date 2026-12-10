@@ -1,0 +1,20 @@
+{
+  "rows": 3000,
+  "features": 50,
+  "drifted": 20,
+  "drift_share": 0.4,
+  "thresholds": {
+    "drift_share_threshold": 0.3,
+    "min_f1_macro": 0.7,
+    "p_value": 0.05
+  },
+  "accuracy": 0.8066666666666666,
+  "f1_macro": 0.6823726692196109,
+  "label_total_variation": 0.07612009803921567,
+  "reasons": [
+    "Дрейф 40.0% признаков при пороге 30%",
+    "F1 macro 0.6824 ниже порога 0.70"
+  ],
+  "labelled_rows": 3000,
+  "status": "alert"
+}
