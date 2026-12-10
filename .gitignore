@@ -12,3 +12,6 @@ data/external/
 
 /reports/run_id.txt
 /reports/model_uri.txt
+/data/stream/
+/reports/drift.html
+/reports/drift.json

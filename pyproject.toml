@@ -5,7 +5,7 @@ description = "MLOps labs: variant 10, Covertype classification"
 requires-python = ">=3.12"
 dependencies = [
     "numpy>=1.26",
-    "pandas>=2.2",
+    "pandas>=2.2,<3",
     "scikit-learn>=1.5",
     "pyyaml>=6.0",
     "joblib>=1.4",
@@ -16,6 +16,7 @@ dependencies = [
     "pandera[pandas]>=0.26,<1",
     "fastapi>=0.115,<1",
     "pydantic>=2,<3",
+    "evidently>=0.7,<0.8",
 ]
 
 [dependency-groups]

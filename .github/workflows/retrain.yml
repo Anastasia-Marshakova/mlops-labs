@@ -1,0 +1,55 @@
+name: LR4 Retrain
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 3 * * 1"
+permissions:
+  contents: write
+concurrency:
+  group: lr4-release
+  cancel-in-progress: false
+jobs:
+  retrain:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_TRACKING_URI: https://dagshub.com/Anastasia-Marshakova/mlops-labs.mlflow
+      MLFLOW_TRACKING_USERNAME: Anastasia-Marshakova
+      MLFLOW_TRACKING_PASSWORD: ${{ secrets.DAGSHUB_TOKEN }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.DAGSHUB_TOKEN }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.DAGSHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13"
+      - run: uv sync --locked
+      - name: Restore latest published data revision
+        run: |
+          if git ls-remote --exit-code origin refs/heads/lr4-model-state >/dev/null; then
+            git fetch origin refs/heads/lr4-model-state:refs/remotes/origin/lr4-model-state
+            git checkout FETCH_HEAD -- data/raw/covertype.csv.dvc dvc.lock reports/metrics.json reports/lr4_release.json
+          fi
+      - run: uv run dvc pull data/raw/covertype.csv.dvc
+      - run: uv run python -m src.stream --extend-training
+      - run: uv run dvc add data/raw/covertype.csv
+      - name: Train and compare on fixed holdout
+        if: success()
+        run: |
+          if git diff --quiet -- data/raw/covertype.csv.dvc && test -f reports/lr4_release.json; then
+            echo "Dataset already processed" >> "$GITHUB_STEP_SUMMARY"
+            uv run python -m src.release --apply
+            exit 0
+          fi
+          uv run dvc repro -f
+          uv run python -m src.registry register
+          uv run python -m src.release
+          uv run dvc push
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dvc.lock data/raw/covertype.csv.dvc reports/metrics.json reports/lr4_release.json
+          git commit -m "ЛР4. Переобучение Covertype на расширенной выборке"
+          if git show-ref --verify --quiet refs/remotes/origin/lr4-model-state; then git merge -s ours --no-edit --allow-unrelated-histories origin/lr4-model-state; fi
+          git push origin HEAD:refs/heads/lr4-model-state
+          uv run python -m src.release --apply
+          cat reports/lr4_release.json >> "$GITHUB_STEP_SUMMARY"
