@@ -251,3 +251,13 @@ DVC и модель основного пайплайна тестам не ну
 репозиторный секрет `DAGSHUB_TOKEN`.
 
 
+
+### Результаты проверки
+
+На 16 000 обучающих и 4 000 тестовых строках DVC воспроизвёл accuracy 0,8665 и F1 macro 0,7930. После выполнения всех стадий `dvc status --json` вернул `{}`. Исходный срез имеет тот же MD5, что и в ЛР1. [Метрики](reports/metrics.json).
+
+Три изменения в копии данных — Aspect = 400, Cover_Type = 99 и пропуск Elevation — привели к трём нарушениям в одном отчёте. [Таблица Pandera](reports/lr3_validation_errors.csv).
+
+В [учебном PR № 1](https://github.com/Anastasia-Marshakova/mlops-labs/pull/1) тест для /health намеренно ожидал offline вместо ok. В [красном запуске](https://github.com/Anastasia-Marshakova/mlops-labs/actions/runs/48573152505) 18 тестов прошли, один упал. При этом GitHub вернул состояние слияния blocked. Исправление возвращает проверку ответа к контракту API. Локально после исправления проходят все 19 тестов.
+
+[Ноутбук воспроизведения для Colab](notebooks/lr3_covertype.ipynb).

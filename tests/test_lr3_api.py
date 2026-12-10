@@ -17,7 +17,7 @@ def client(monkeypatch, params, model_bundle):
 def test_health(client):
     response = client.get("/health")
     assert response.status_code == 200
-    assert response.json() == {"status": "offline"}
+    assert response.json() == {"status": "ok"}
 
 
 def test_predict_returns_class_ids(client, raw_input):
