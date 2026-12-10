@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -74,6 +75,27 @@ def monitor(reference, current, model, params, output):
     (output / "drift.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    page = output / "drift.html"
+    html = page.read_text(encoding="utf-8")
+    quality = (
+        f"Accuracy {report['accuracy']:.4f}, F1 macro {report['f1_macro']:.4f}, "
+        f"сдвиг долей классов {report['label_total_variation']:.4f}"
+        if labelled.any()
+        else "Разметка ожидается"
+    )
+    summary = (
+        '<section style="margin:2rem;font:16px sans-serif" lang="ru">'
+        f"<h1>Мониторинг Covertype · {report['status']}</h1>"
+        f"<p>Дрейф {report['drifted']} из {len(features)} признаков. "
+        f"Порог доли признаков {config['drift_share_threshold']:.0%}.</p>"
+        f"<p>{quality}. Порог F1 macro {config['min_f1_macro']:.2f}.</p>"
+        f"<p>Размечено {report['labelled_rows']} из {len(x)} наблюдений.</p>"
+        '<a href="drift.json">Сводка JSON</a></section>'
+    )
+    html, count = re.subn(r"(<body\b[^>]*>)", r"\1" + summary, html, count=1)
+    if count != 1:
+        raise ValueError("Missing HTML body in Evidently report")
+    page.write_text(html, encoding="utf-8")
     return report
 
 
