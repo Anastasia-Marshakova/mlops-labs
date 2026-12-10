@@ -5,8 +5,8 @@ stages:
     deps:
     - path: data/raw/covertype.csv
       hash: md5
-      md5: d16ae350a3b806070beccc8122121a22
-      size: 4746761
+      md5: 281f8cd6123bff59b76458dc13195d8d
+      size: 8073471
     - path: src/__init__.py
       hash: md5
       md5: d41d8cd98f00b204e9800998ecf8427e
@@ -21,8 +21,8 @@ stages:
       size: 2088
     - path: src/utils.py
       hash: md5
-      md5: fc411e118dc6605cebab3c16f271e981
-      size: 392
+      md5: 636181967923e34b619c4e5407b489c7
+      size: 377
     params:
       params.yaml:
         data:
@@ -33,23 +33,23 @@ stages:
     outs:
     - path: data/processed/test.csv
       hash: md5
-      md5: d451cd1ef232e1b328de51f0dbca7d9e
-      size: 953796
+      md5: e01dfb6e00207d4a9a32b1564edc4988
+      size: 1615088
     - path: data/processed/train.csv
       hash: md5
-      md5: 248ff4561596f4c5d645dd5daef77e77
-      size: 3813757
+      md5: b56ed7e50f93a61fc50359c09caa5fb3
+      size: 6459173
   featurize:
     cmd: python -m src.featurize
     deps:
     - path: data/processed/test.csv
       hash: md5
-      md5: d451cd1ef232e1b328de51f0dbca7d9e
-      size: 953796
+      md5: e01dfb6e00207d4a9a32b1564edc4988
+      size: 1615088
     - path: data/processed/train.csv
       hash: md5
-      md5: 248ff4561596f4c5d645dd5daef77e77
-      size: 3813757
+      md5: b56ed7e50f93a61fc50359c09caa5fb3
+      size: 6459173
     - path: src/__init__.py
       hash: md5
       md5: d41d8cd98f00b204e9800998ecf8427e
@@ -60,8 +60,8 @@ stages:
       size: 959
     - path: src/utils.py
       hash: md5
-      md5: fc411e118dc6605cebab3c16f271e981
-      size: 392
+      md5: 636181967923e34b619c4e5407b489c7
+      size: 377
     params:
       params.yaml:
         data.target: Cover_Type
@@ -74,35 +74,35 @@ stages:
     outs:
     - path: data/features/test.csv
       hash: md5
-      md5: eecd088410aa4f9f7a55edb13693dc22
-      size: 889724
+      md5: 9dce027953b338aab3d27fed9ff4ae33
+      size: 1506216
     - path: data/features/train.csv
       hash: md5
-      md5: 3952b09364ffe5cc7eb9770bd0eccf10
-      size: 3557685
+      md5: 463b31dd794b17bfc7467d0ab468cdf6
+      size: 6023901
   train:
     cmd: python -m src.train
     deps:
     - path: data/features/train.csv
       hash: md5
-      md5: 3952b09364ffe5cc7eb9770bd0eccf10
-      size: 3557685
+      md5: 463b31dd794b17bfc7467d0ab468cdf6
+      size: 6023901
     - path: src/__init__.py
       hash: md5
       md5: d41d8cd98f00b204e9800998ecf8427e
       size: 0
     - path: src/tracking.py
       hash: md5
-      md5: 35b65fcb227a313a102068ad73f380f8
-      size: 1978
+      md5: 1662f9fae68865c0a4d4926fcd4c765f
+      size: 1919
     - path: src/train.py
       hash: md5
-      md5: b879223087a8a5fb32668859603a18a5
-      size: 1645
+      md5: 57e69cb94e8ef187e342b96876dde282
+      size: 1587
     - path: src/utils.py
       hash: md5
-      md5: fc411e118dc6605cebab3c16f271e981
-      size: 392
+      md5: 636181967923e34b619c4e5407b489c7
+      size: 377
     params:
       params.yaml:
         data.target: Cover_Type
@@ -120,35 +120,35 @@ stages:
     outs:
     - path: models/model.joblib
       hash: md5
-      md5: a8428ccccda9edf9c7318ceadcdd70fd
-      size: 68756112
+      md5: 78cccc77a9506f0599e478a12a5e9311
+      size: 111802624
   evaluate:
     cmd: python -m src.evaluate
     deps:
     - path: data/features/test.csv
       hash: md5
-      md5: eecd088410aa4f9f7a55edb13693dc22
-      size: 889724
+      md5: 9dce027953b338aab3d27fed9ff4ae33
+      size: 1506216
     - path: models/model.joblib
       hash: md5
-      md5: a8428ccccda9edf9c7318ceadcdd70fd
-      size: 68756112
+      md5: 78cccc77a9506f0599e478a12a5e9311
+      size: 111802624
     - path: src/__init__.py
       hash: md5
       md5: d41d8cd98f00b204e9800998ecf8427e
       size: 0
     - path: src/evaluate.py
       hash: md5
-      md5: c638c02e8e04b6bfdd82552a17f60dff
-      size: 1329
+      md5: ce19c323ed08e6151b272343862e8691
+      size: 1280
     - path: src/tracking.py
       hash: md5
-      md5: 35b65fcb227a313a102068ad73f380f8
-      size: 1978
+      md5: 1662f9fae68865c0a4d4926fcd4c765f
+      size: 1919
     - path: src/utils.py
       hash: md5
-      md5: fc411e118dc6605cebab3c16f271e981
-      size: 392
+      md5: 636181967923e34b619c4e5407b489c7
+      size: 377
     params:
       params.yaml:
         data.target: Cover_Type
@@ -161,5 +161,5 @@ stages:
     outs:
     - path: reports/metrics.json
       hash: md5
-      md5: 912deaa836d96c4afdc0e2a3b9ff3682
-      size: 82
+      md5: 54143f34a99cebcffb3aa6468f5d5b0b
+      size: 89

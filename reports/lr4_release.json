@@ -1,0 +1,15 @@
+{
+  "rows": 3000,
+  "holdout_sha256": "a943bccf647495a14e853ff657345bd75117df1c126ed1b0f2f2cebbcabd622d",
+  "champion": {
+    "version": "4",
+    "accuracy": 0.613,
+    "f1_macro": 0.23157960296386873
+  },
+  "challenger": {
+    "version": "6",
+    "accuracy": 0.7953333333333333,
+    "f1_macro": 0.6784426975660938
+  },
+  "promote": true
+}
