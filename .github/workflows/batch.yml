@@ -1,0 +1,21 @@
+name: LR4 Batch
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  predict:
+    runs-on: ubuntu-latest
+    env:
+      MLFLOW_TRACKING_URI: https://dagshub.com/Anastasia-Marshakova/mlops-labs.mlflow
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13"
+      - run: uv sync --locked
+      - run: uv run python -m src.stream
+      - run: uv run python -m src.predict --from-registry champion --input data/stream/current.csv --output reports/predictions.csv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: covertype-predictions
+          path: reports/predictions.csv

@@ -48,3 +48,13 @@ experiments:
     n_estimators: 200
     max_depth: null
     min_samples_leaf: 2
+stream:
+  zone: Wilderness_Area_2
+  seed: 104
+  monitor_rows: 3000
+  holdout_rows: 3000
+  update_rows: 14000
+monitor:
+  drift_share_threshold: 0.30
+  min_f1_macro: 0.70
+  p_value: 0.05

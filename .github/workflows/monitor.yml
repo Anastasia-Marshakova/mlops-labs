@@ -1,0 +1,67 @@
+name: LR4 Monitor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "11 2 * * 1"
+permissions:
+  contents: read
+concurrency:
+  group: lr4-release
+  cancel-in-progress: false
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      MLFLOW_TRACKING_URI: https://dagshub.com/Anastasia-Marshakova/mlops-labs.mlflow
+      MLFLOW_TRACKING_USERNAME: Anastasia-Marshakova
+      MLFLOW_TRACKING_PASSWORD: ${{ secrets.DAGSHUB_TOKEN }}
+      AWS_ACCESS_KEY_ID: ${{ secrets.DAGSHUB_TOKEN }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.DAGSHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.13"
+      - run: uv sync --locked
+      - name: Restore latest published data revision
+        run: |
+          if git ls-remote --exit-code origin refs/heads/lr4-model-state >/dev/null; then
+            git fetch --depth=1 origin refs/heads/lr4-model-state
+            git checkout FETCH_HEAD -- data/raw/covertype.csv.dvc dvc.lock reports/metrics.json reports/lr4_release.json
+          fi
+      - run: uv run dvc pull data/raw/covertype.csv.dvc
+      - run: uv run python -m src.prepare && uv run python -m src.featurize
+      - run: uv run python -m src.stream
+      - run: uv run python -m src.monitor
+      - run: mkdir site && cp reports/drift.html site/index.html && cp reports/drift.json site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const s = JSON.parse(require('fs').readFileSync('reports/drift.json'));
+            await core.summary.addRaw(JSON.stringify(s, null, 2)).write();
+            if (s.status !== 'alert') return;
+            const title = 'ЛР4. Отклонение на потоке Covertype';
+            const {owner, repo} = context.repo;
+            const body = [s.reasons.join('; '), 'https://' + owner.toLowerCase() + '.github.io/' + repo + '/',
+              context.serverUrl + '/' + owner + '/' + repo + '/actions/runs/' + context.runId].join('\n\n');
+            const issues = await github.paginate(github.rest.issues.listForRepo, {owner, repo, state:'open'});
+            if (!issues.some(i => i.title === title && i.user.login === 'github-actions[bot]'))
+              await github.rest.issues.create({owner, repo, title, body});
+  publish:
+    needs: report
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
