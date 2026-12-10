@@ -261,3 +261,7 @@ DVC и модель основного пайплайна тестам не ну
 В [учебном PR № 1](https://github.com/Anastasia-Marshakova/mlops-labs/pull/1) тест для /health намеренно ожидал offline вместо ok. В [красном запуске](https://github.com/Anastasia-Marshakova/mlops-labs/actions/runs/48573152505) 18 тестов прошли, один упал. При этом GitHub вернул состояние слияния blocked. Исправление возвращает проверку ответа к контракту API. Локально после исправления проходят все 19 тестов.
 
 [Ноутбук воспроизведения для Colab](notebooks/lr3_covertype.ipynb).
+
+На GitHub Actions задания `checks` и `pipeline` успешно завершились. Runner загрузил данные из DagsHub, воспроизвёл пайплайн и проверил отсутствие изменений при повторном запуске. Метрики опубликованы в [сводке CI](https://github.com/Anastasia-Marshakova/mlops-labs/actions/runs/48573485742/attempts/2) и в [комментарии бота к PR № 1](https://github.com/Anastasia-Marshakova/mlops-labs/pull/1#issuecomment-7592170435).
+
+![Комментарий GitHub Actions с метриками Covertype для 4 000 тестовых строк](reports/lr3-pr-metrics.png)
